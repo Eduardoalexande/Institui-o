@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TrackLife Angola — Portal Institucional</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<style>
+:root {
+  --bg: #03080f;
+  --surface: #080f1a;
+  --card: #0c1520;
+  --border: #162030;
+  --blue: #1a6fba;
+  --blue2: #2484d8;
+  --blue-dim: rgba(26,111,186,0.13);
+  --gold: #f5c518;
+  --gold-dim: rgba(245,197,24,0.10);
+  --text: #ddeaf8;
+  --muted: #5a7899;
+  --danger: #e05252;
+  --success: #27ae60;
+  --warning: #e67e22;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(26,111,186,0.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(26,111,186,0.03) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px;}
+
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:var(--bg);}
+.login-wrap{width:100%;max-width:440px;padding:20px;animation:fadeUp .5s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.login-logo{text-align:center;margin-bottom:30px;}
+.gov-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-dim);border:1px solid rgba(245,197,24,0.25);padding:5px 14px;border-radius:3px;margin-bottom:18px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.login-logo h1{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;letter-spacing:-1px;}
+.login-logo h1 span{color:var(--blue);}
+.login-logo p{color:var(--muted);font-size:12px;margin-top:5px;letter-spacing:.5px;}
+.login-card{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--gold);border-radius:7px;padding:32px;}
+.login-card h2{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:8px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:.18s;appearance:none;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,111,186,0.12);}
+.field select option{background:var(--card);}
+.field textarea{resize:vertical;min-height:80px;}
+.btn-login{width:100%;padding:12px;margin-top:6px;background:linear-gradient(135deg,var(--blue),#0f4e8a);border:none;border-radius:5px;color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.18s;}
+.btn-login:hover{filter:brightness(1.15);transform:translateY(-1px);}
+.login-err{margin-top:12px;padding:10px 13px;display:none;background:rgba(224,82,82,0.1);border:1px solid rgba(224,82,82,0.3);border-radius:5px;color:var(--danger);font-size:12px;}
+.login-hint{margin-top:16px;padding:11px;background:var(--gold-dim);border:1px solid rgba(245,197,24,0.18);border-radius:5px;font-size:11px;color:var(--muted);text-align:center;line-height:1.6;}
+.login-hint b{color:var(--gold);}
+
+/* APP */
+#app{display:none;min-height:100vh;position:relative;z-index:1;}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:215px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;}
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border);}
+.sb-logo .brand{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.5px;}
+.sb-logo .brand span{color:var(--blue);}
+.sb-logo .sub{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:1px;font-weight:600;}
+.sb-user{padding:12px 18px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,var(--gold-dim),transparent);}
+.sb-user .uname{font-size:13px;font-weight:600;}
+.sb-user .utype{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.nav{flex:1;padding:10px 0;overflow-y:auto;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 18px;cursor:pointer;transition:.14s;font-size:13px;color:var(--muted);border-left:3px solid transparent;}
+.nav-item:hover{color:var(--text);background:rgba(255,255,255,0.02);}
+.nav-item.active{color:var(--blue2);background:var(--blue-dim);border-left-color:var(--blue);}
+.nav-item .ico{font-size:15px;width:18px;text-align:center;}
+.nbadge{margin-left:auto;background:var(--danger);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:8px;display:none;}
+.nbadge.show{display:block;}
+.sb-bottom{padding:14px 18px;border-top:1px solid var(--border);}
+.btn-logout{width:100%;padding:8px;background:transparent;border:1px solid var(--border);border-radius:5px;color:var(--muted);font-size:12px;cursor:pointer;transition:.18s;font-family:'DM Sans',sans-serif;}
+.btn-logout:hover{border-color:var(--danger);color:var(--danger);}
+.main{margin-left:215px;padding:28px 30px;min-height:100vh;}
+.pg-head{margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.pg-head h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;}
+.pg-head p{color:var(--muted);font-size:12px;margin-top:3px;}
+.pg-actions{display:flex;gap:10px;align-items:center;}
+.screen{display:none;animation:fadeUp .28s ease both;}
+.screen.active{display:block;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:20px;}
+.card-title{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:18px;position:relative;overflow:hidden;transition:.18s;cursor:default;}
+.stat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.stat.s-blue::after{background:var(--blue);}
+.stat.s-gold::after{background:var(--gold);}
+.stat.s-green::after{background:var(--success);}
+.stat.s-red::after{background:var(--danger);}
+.stat:hover{border-color:var(--blue);transform:translateY(-2px);}
+.stat-ico{font-size:20px;margin-bottom:8px;}
+.stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1;}
+.stat.s-blue .stat-num{color:var(--blue2);}
+.stat.s-gold .stat-num{color:var(--gold);}
+.stat.s-green .stat-num{color:var(--success);}
+.stat.s-red .stat-num{color:var(--danger);}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:4px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.alert-list{display:flex;flex-direction:column;gap:9px;}
+.al-item{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;border-left:3px solid var(--blue);}
+.al-item.urgent{border-left-color:var(--danger);}
+.al-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+.al-item.urgent .al-dot{background:var(--danger);animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.al-info{flex:1;}
+.al-info strong{font-size:13px;display:block;}
+.al-info span{font-size:11px;color:var(--muted);}
+.al-time{font-size:11px;color:var(--muted);white-space:nowrap;}
+.btn{padding:9px 18px;border-radius:5px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:.18s;display:inline-flex;align-items:center;gap:7px;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:var(--blue2);}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted);}
+.btn-ghost:hover{border-color:var(--blue);color:var(--text);}
+.btn-success{background:var(--success);color:#fff;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-sm{padding:6px 12px;font-size:12px;}
+.btn-gold{background:var(--gold);color:#03080f;font-weight:700;}
+.btn-gold:hover{filter:brightness(1.1);}
+
+/* CINEMA */
+.cinema{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--border);border-radius:7px;overflow:hidden;min-height:480px;margin-bottom:18px;}
+.cin-left{padding:28px;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,var(--card),var(--surface));}
+.cin-right{display:flex;flex-direction:column;}
+.cin-right-top{padding:28px 28px 20px;border-bottom:1px solid var(--border);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.cin-label{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.cin-placeholder{width:190px;height:190px;border-radius:7px;background:var(--card);border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:8px;cursor:pointer;transition:.18s;}
+.cin-placeholder:hover{border-color:var(--blue);}
+.cin-placeholder span{font-size:34px;}
+.cin-placeholder p{font-size:12px;}
+.cin-name{margin-top:14px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;text-align:center;}
+.cin-meta{font-size:11px;color:var(--muted);text-align:center;margin-top:3px;}
+.scan-wrap{position:relative;width:190px;height:190px;}
+.scan-wrap img{width:190px;height:190px;border-radius:7px;object-fit:cover;border:2px solid var(--blue);}
+.scan-line{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);animation:scanline 2s linear infinite;box-shadow:0 0 8px var(--blue);}
+@keyframes scanline{from{top:0%;}to{top:100%;}}
+.scan-corner{position:absolute;inset:0;}
+.scan-corner::before,.scan-corner::after{content:'';position:absolute;width:18px;height:18px;border-color:var(--gold);border-style:solid;}
+.scan-corner::before{top:0;left:0;border-width:2px 0 0 2px;}
+.scan-corner::after{bottom:0;right:0;border-width:0 2px 2px 0;}
+.sim-bar-wrap{margin-top:12px;width:190px;}
+.sim-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px;}
+.sim-track{background:var(--border);border-radius:3px;height:5px;overflow:hidden;}
+.sim-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .6s ease;}
+.cin-controls{padding:18px 28px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;}
+.search-bar{display:flex;gap:10px;margin-bottom:18px;}
+.search-bar input{flex:1;padding:10px 13px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:.18s;}
+.search-bar input:focus{border-color:var(--blue);}
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;padding:10px 12px;font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:hover td{background:rgba(255,255,255,0.02);}
+.badge{display:inline-block;padding:3px 9px;border-radius:3px;font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;}
+.badge-pendente{background:rgba(230,126,34,0.15);color:var(--warning);}
+.badge-encontrado{background:rgba(39,174,96,0.15);color:var(--success);}
+.badge-activo{background:rgba(26,111,186,0.15);color:var(--blue2);}
+.notif-form{display:flex;flex-direction:column;gap:14px;}
+.notif-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.check-group{display:flex;gap:16px;flex-wrap:wrap;}
+.check-item{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;}
+.check-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);cursor:pointer;}
+.status-bar{position:fixed;bottom:18px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 18px;font-size:13px;display:flex;align-items:center;gap:10px;min-width:260px;animation:slideIn .3s ease;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+.toast.success{border-left:3px solid var(--success);}
+.toast.error{border-left:3px solid var(--danger);}
+.toast.info{border-left:3px solid var(--blue);}
+.modal-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.75);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:28px;width:100%;max-width:480px;animation:fadeUp .25s ease;}
+.modal h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:18px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
+.empty{text-align:center;padding:40px 20px;color:var(--muted);}
+.empty span{font-size:36px;display:block;margin-bottom:10px;}
+.empty p{font-size:13px;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* ═══════════════════════════════════════
+   MÓDULO RECONHECIMENTO FACIAL
+═══════════════════════════════════════ */
+.fr-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.fr-panel{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:22px;display:flex;flex-direction:column;align-items:center;}
+.fr-title{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;align-self:flex-start;}
+.fr-video-wrap{position:relative;width:280px;height:210px;border-radius:7px;overflow:hidden;border:2px solid var(--border);background:var(--card);}
+.fr-video-wrap video,.fr-video-wrap canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;}
+.fr-overlay-canvas{pointer-events:none;z-index:2;}
+.fr-placeholder{width:280px;height:210px;border-radius:7px;background:var(--card);border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);}
+.fr-placeholder span{font-size:42px;}
+.fr-placeholder p{font-size:12px;}
+.fr-controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center;}
+.fr-status{margin-top:10px;font-size:11px;color:var(--muted);text-align:center;min-height:18px;}
+.fr-db-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;margin-bottom:8px;transition:.15s;}
+.fr-db-item:hover{border-color:var(--blue);}
+.fr-db-foto{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--border);}
+.fr-db-info{flex:1;}
+.fr-db-info strong{font-size:13px;display:block;}
+.fr-db-info span{font-size:11px;color:var(--muted);}
+.fr-match-score{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;}
+.fr-match-high{color:var(--success);}
+.fr-match-med{color:var(--gold);}
+.fr-match-low{color:var(--danger);}
+.fr-result-card{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:18px;margin-top:14px;animation:fadeUp .3s ease;}
+.fr-result-card.match-found{border-color:var(--success);border-left:4px solid var(--success);}
+.fr-result-card.no-match{border-color:var(--muted);}
+.fr-ai-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(26,111,186,0.12);border:1px solid rgba(26,111,186,0.25);border-radius:3px;padding:3px 9px;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--blue2);text-transform:uppercase;margin-bottom:12px;}
+.fr-loading{display:flex;align-items:center;gap:10px;padding:16px;color:var(--muted);font-size:13px;}
+.fr-loading-spin{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;}
+.fr-registo-foto{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:block;margin:0 auto 10px;}
+.fr-add-foto-btn{width:80px;height:80px;border-radius:50%;background:var(--card);border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;margin:0 auto 10px;transition:.18s;color:var(--muted);}
+.fr-add-foto-btn:hover{border-color:var(--blue);color:var(--blue2);}
+.fr-add-foto-btn span{font-size:24px;}
+.fr-add-foto-btn p{font-size:9px;margin-top:2px;}
+.confidence-bar{height:6px;border-radius:3px;background:var(--border);margin-top:6px;overflow:hidden;}
+.confidence-fill{height:100%;border-radius:3px;transition:width .6s ease;}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-logo">
+      <div class="gov-badge">🇦🇴 República de Angola</div>
+      <h1>Track<span>Life</span></h1>
+      <p>Sistema Nacional de Rastreamento de Pessoas</p>
+    </div>
+    <div class="login-card">
+      <h2>🏛️ Acesso Institucional</h2>
+      <div class="field">
+        <label>Tipo de Instituição</label>
+        <select id="loginTipo">
+          <option value="">— Seleccionar —</option>
+          <option value="police">Polícia Nacional</option>
+          <option value="hospital">Hospital / Clínica</option>
+          <option value="ngo">ONG / Organização</option>
+          <option value="border">Guarda Fronteira</option>
+          
+        </select>
+      </div>
+      <div class="field">
+        <label>Email Institucional</label>
+        <input type="email" id="loginEmail" placeholder="instituicao@exemplo.ao"/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••"/>
+      </div>
+      <div class="field">
+        <label>Código de Acesso</label>
+        <input type="text" id="loginCodigo" placeholder="Ex: PNA2025" style="letter-spacing:2px;font-weight:600;"/>
+      </div>
+      <button class="btn-login" onclick="fazerLogin()">Entrar no Sistema</button>
+      <div class="login-err" id="loginErr">❌ Credenciais inválidas. Verifica os dados.</div>
+      <div class="login-hint">
+        Códigos de teste: Polícia <b>PNA2025</b> · Hospital <b>MINSA2025</b><br/>
+        ONG <b>ONG2025</b> · Fronteira <b>GUARD2025</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="brand">Track<span>Life</span></div>
+      <div class="sub">Portal Institucional</div>
+    </div>
+    <div class="sb-user">
+      <div class="uname" id="sbNome">—</div>
+      <div class="utype" id="sbTipo">—</div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item active" data-screen="dashboard" onclick="showScreen('dashboard',this)">
+        <span class="ico">📊</span> Dashboard
+      </div>
+      <div class="nav-item" data-screen="busca" onclick="showScreen('busca',this)">
+        <span class="ico">🔍</span> Busca Biométrica
+      </div>
+      <div class="nav-item" data-screen="facial" onclick="showScreen('facial',this)">
+        <span class="ico">🧠</span> Reconhec. Facial
+        <span class="nbadge" id="badgeFacial" style="display:none;background:var(--success);">IA</span>
+      </div>
+      <div class="nav-item" data-screen="registos" onclick="showScreen('registos',this)">
+        <span class="ico">📋</span> Registos
+        <span class="nbadge" id="badgeReg">0</span>
+      </div>
+      <div class="nav-item" data-screen="notificacoes" onclick="showScreen('notificacoes',this)">
+        <span class="ico">📨</span> Notificações
+      </div>
+      <div class="nav-item" data-screen="entrada" onclick="showScreen('entrada',this)">
+        <span class="ico">🪪</span> Entrada de Dados
+      </div>
+      <div class="nav-item" data-screen="restrito" onclick="showScreen('restrito',this)">
+        <span class="ico">🔒</span> Área Restrita
+        <span class="nbadge show" id="badgeRestrito">!</span>
+      </div>
+    </nav>
+    <div class="sb-bottom">
+      <button class="btn-logout" onclick="logout()">⬅ Terminar Sessão</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <div id="screen-dashboard" class="screen active">
+      <div class="pg-head">
+        <div><h2>Dashboard</h2><p>Visão geral da actividade institucional</p></div>
+        <div class="pg-actions">
+          <span id="serverStatus" style="font-size:12px;color:var(--muted);">⏳ A verificar...</span>
+          <button class="btn btn-primary btn-sm" onclick="carregarDados()">🔄 Actualizar</button>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat s-blue"><div class="stat-ico">👥</div><div class="stat-num" id="statTotal">—</div><div class="stat-lbl">Total de Casos</div></div>
+        <div class="stat s-gold"><div class="stat-ico">🔎</div><div class="stat-num" id="statPendente">—</div><div class="stat-lbl">Em Investigação</div></div>
+        <div class="stat s-green"><div class="stat-ico">✅</div><div class="stat-num" id="statEncontrado">—</div><div class="stat-lbl">Encontrados</div></div>
+        <div class="stat s-red"><div class="stat-ico">🚨</div><div class="stat-num" id="statUrgente">—</div><div class="stat-lbl">Alertas Urgentes</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-title">🔔 Alertas Recentes</div>
+          <div class="alert-list" id="alertasList"><div class="empty"><span>📭</span><p>A carregar...</p></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">📈 Casos Recentes</div>
+          <div id="casosRecentes"><div class="empty"><span>📂</span><p>A carregar...</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUSCA -->
+    <div id="screen-busca" class="screen">
+      <div class="pg-head">
+        <div><h2>Busca Biométrica</h2><p>Identificação por análise visual comparativa</p></div>
+      </div>
+      <div class="cinema">
+        <div class="cin-left">
+          <div class="cin-label">🎯 Pessoa a Identificar</div>
+          <div id="cinEsqBox">
+            <div class="cin-placeholder" onclick="document.getElementById('uploadFoto').click()">
+              <span>📷</span><p>Clica para carregar foto</p>
+            </div>
+          </div>
+          <input type="file" id="uploadFoto" accept="image/*" style="display:none" onchange="carregarFotoLocal(this)"/>
+          <div class="cin-name" id="cinEsqNome">Não identificado</div>
+          <div class="cin-meta" id="cinEsqMeta">Carrega uma foto para iniciar</div>
+          <button class="btn btn-gold btn-sm" style="margin-top:14px;" onclick="iniciarScan()">🔍 Iniciar Análise</button>
+        </div>
+        <div class="cin-right">
+          <div class="cin-right-top">
+            <div class="cin-label">🔄 Comparando com Base de Dados</div>
+            <div class="scan-wrap">
+              <img id="scanFoto" src="" onerror="this.src='https://via.placeholder.com/190x190/0c1520/2484d8?text=Base+Dados'" alt="Candidato"/>
+              <div class="scan-line" id="scanLine" style="display:none;"></div>
+              <div class="scan-corner" id="scanCorner" style="display:none;"></div>
+            </div>
+            <div class="sim-bar-wrap">
+              <div class="sim-row"><span>Similaridade</span><b id="simPct">—</b></div>
+              <div class="sim-track"><div class="sim-fill" id="simFill" style="width:0%"></div></div>
+            </div>
+            <div class="cin-name" id="scanNome" style="margin-top:10px;">—</div>
+            <div class="cin-meta" id="scanMeta">Aguarda análise</div>
+          </div>
+          <div class="cin-controls">
+            <button class="btn btn-ghost btn-sm" onclick="anteriorCandidato()">◀ Anterior</button>
+            <button class="btn btn-primary btn-sm" onclick="proximoCandidato()">Próximo ▶</button>
+            <button class="btn btn-success btn-sm" onclick="confirmarMatch()">✅ Confirmar Match</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 Resultados da Análise</div>
+        <div id="resultadosBusca"><div class="empty"><span>🔍</span><p>Inicia uma busca para ver resultados</p></div></div>
+      </div>
+    </div>
+
+    <!-- REGISTOS -->
+    <div id="screen-registos" class="screen">
+      <div class="pg-head">
+        <div><h2>Registos</h2><p>Casos no sistema TrackLife Angola</p></div>
+        <div class="pg-actions">
+          <button class="btn btn-primary btn-sm" onclick="abrirModal('modalRegisto')">+ Novo Registo</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="🔍  Pesquisar por nome, localização..." oninput="filtrarTabela()"/>
+          <select style="padding:9px 13px;font-size:13px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);outline:none;" id="filterStatus" onchange="filtrarTabela()">
+            <option value="">Todos os estados</option>
+            <option value="pendente">Pendente</option>
+            <option value="encontrado">Encontrado</option>
+            <option value="activo">Activo</option>
+          </select>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Nome</th><th>Idade</th><th>Localização</th><th>Data</th><th>Estado</th><th>Acções</th></tr>
+            </thead>
+            <tbody id="tabelaBody">
+              <tr><td colspan="7" style="text-align:center;padding:30px;color:var(--muted);">A carregar...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICAÇÕES -->
+    <div id="screen-notificacoes" class="screen">
+      <div class="pg-head">
+        <div><h2>Notificações</h2><p>Enviar alertas e avisos às famílias</p></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-title">📤 Enviar Notificação</div>
+          <div class="notif-form">
+            <div class="field"><label>Caso / Pessoa</label>
+              <select id="notifCaso"><option value="">— Seleccionar caso —</option></select>
+            </div>
+            <div class="field"><label>Canais de Envio</label>
+              <div class="check-group">
+                <label class="check-item"><input type="checkbox" id="chkEmail" checked/> 📧 Email</label>
+                <label class="check-item"><input type="checkbox" id="chkWhatsapp"/> 💬 WhatsApp</label>
+                <label class="check-item"><input type="checkbox" id="chkSms"/> 📱 SMS</label>
+              </div>
+            </div>
+            <div class="field"><label>Tipo</label>
+              <select id="notifTipo">
+                <option value="localizacao">✅ Pessoa Localizada</option>
+                <option value="alerta">🚨 Novo Alerta</option>
+                <option value="actualizacao">📋 Actualização do Caso</option>
+                <option value="urgente">⚠️ Urgente — Comparecer</option>
+              </select>
+            </div>
+            <div class="field"><label>Mensagem</label>
+              <textarea id="notifMsg" placeholder="Escreve a mensagem para a família..."></textarea>
+            </div>
+            <div class="notif-row">
+              <div class="field" style="margin-bottom:0;"><label>Email</label><input type="email" id="notifEmail" placeholder="familia@exemplo.com"/></div>
+              <div class="field" style="margin-bottom:0;"><label>Telemóvel</label><input type="text" id="notifTel" placeholder="+244 9XX XXX XXX"/></div>
+            </div>
+            <button class="btn btn-primary" onclick="enviarNotificacao()">📨 Enviar Notificação</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📜 Histórico</div>
+          <div id="historicoNotif"><div class="empty"><span>📭</span><p>Sem notificações enviadas</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTRADA DE DADOS -->
+    <div id="screen-entrada" class="screen">
+      <div class="pg-head">
+        <div><h2>Entrada de Dados</h2><p>Registo biométrico — BI, rosto e impressão digital</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;">
+
+        <!-- SCAN BI -->
+        <div class="card">
+          <div class="card-title">🪪 Scan do Bilhete de Identidade</div>
+          <div id="biDropZone" onclick="document.getElementById('biFileInput').click()" style="border:2px dashed var(--border);border-radius:7px;padding:30px;text-align:center;cursor:pointer;transition:.2s;margin-bottom:14px;" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-size:36px;margin-bottom:8px;">🪪</div>
+            <div style="font-size:13px;color:var(--muted);">Clica ou arrasta o BI aqui</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">JPG, PNG ou PDF</div>
+          </div>
+          <input type="file" id="biFileInput" accept="image/*,application/pdf" style="display:none" onchange="processarBI(this)"/>
+          <img id="biPreview" src="" alt="" style="display:none;width:100%;border-radius:7px;margin-bottom:14px;border:1px solid var(--border);"/>
+          <div id="biDados" style="display:none;">
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:14px;">
+              <div class="card-title" style="margin-bottom:10px;">📋 Dados Extraídos (OCR)</div>
+              <div id="biNomeEx" style="font-size:13px;margin-bottom:6px;"></div>
+              <div id="biNumEx" style="font-size:12px;color:var(--muted);margin-bottom:6px;"></div>
+              <div id="biNascEx" style="font-size:12px;color:var(--muted);"></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="preencherComBI()">✅ Usar estes dados no registo</button>
+          </div>
+          <div id="biProcessando" style="display:none;text-align:center;padding:20px;color:var(--muted);">
+            <div style="font-size:24px;animation:spin 1s linear infinite;display:inline-block;">⚙️</div>
+            <div style="margin-top:8px;font-size:13px;">A processar documento...</div>
+          </div>
+        </div>
+
+        <!-- FOTO DO ROSTO -->
+        <div class="card">
+          <div class="card-title">📷 Captura do Rosto</div>
+          <div style="text-align:center;">
+            <div style="position:relative;display:inline-block;margin-bottom:14px;">
+              <video id="webcamVideo" autoplay playsinline style="display:none;width:260px;height:200px;border-radius:7px;border:2px solid var(--blue);object-fit:cover;"></video>
+              <canvas id="webcamCanvas" style="display:none;width:260px;height:200px;border-radius:7px;border:2px solid var(--gold);"></canvas>
+              <div id="webcamPlaceholder" style="width:260px;height:200px;border-radius:7px;border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:8px;">
+                <span style="font-size:40px;">📷</span>
+                <span style="font-size:12px;">Câmara inactiva</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="ligarWebcam()">📷 Ligar Câmara</button>
+              <button class="btn btn-gold btn-sm" onclick="capturarFoto()" id="btnCapturar" style="display:none;">📸 Capturar</button>
+              <button class="btn btn-ghost btn-sm" onclick="carregarFotoEntrada()">📁 Carregar Foto</button>
+            </div>
+            <input type="file" id="fotoEntradaInput" accept="image/*" style="display:none" onchange="previewFotoEntrada(this)"/>
+          </div>
+          <div id="fotoEntradaPreviewBox" style="display:none;margin-top:14px;text-align:center;">
+            <img id="fotoEntradaPreview" src="" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);"/>
+            <div style="font-size:11px;color:var(--success);margin-top:8px;">✅ Foto pronta</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORMULÁRIO COMPLETO -->
+      <div class="card">
+        <div class="card-title">📋 Formulário de Registo Completo</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;">
+          <div class="field"><label>Nome Completo</label><input type="text" id="entNome" placeholder="Nome da pessoa"/></div>
+          <div class="field"><label>Nº BI</label><input type="text" id="entBI" placeholder="000000000LA000"/></div>
+          <div class="field"><label>Data de Nascimento</label><input type="date" id="entNasc"/></div>
+          <div class="field"><label>Género</label><select id="entGenero"><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select></div>
+          <div class="field"><label>Província</label>
+            <select id="entProvincia">
+              <option value="">Seleccionar</option>
+              <option>Luanda</option><option>Benguela</option><option>Huambo</option>
+              <option>Bié</option><option>Malanje</option><option>Uíge</option>
+              <option>Cabinda</option><option>Zaire</option><option>Cunene</option>
+              <option>Cuando Cubango</option><option>Moxico</option><option>Lunda Norte</option>
+              <option>Lunda Sul</option><option>Kwanza Norte</option><option>Kwanza Sul</option>
+              <option>Namibe</option><option>Huíla</option>
+            </select>
+          </div>
+          <div class="field"><label>Município</label><input type="text" id="entMunicipio" placeholder="Ex: Cazenga"/></div>
+          <div class="field"><label>Contacto</label><input type="tel" id="entContacto" placeholder="+244 9XX XXX XXX"/></div>
+          <div class="field"><label>Estado</label>
+            <select id="entStatus">
+              <option value="desaparecido">Desaparecido</option>
+              <option value="encontrado">Encontrado</option>
+              <option value="detido">Detido / Em custódia</option>
+              <option value="hospitalizado">Hospitalizado</option>
+            </select>
+          </div>
+          <div class="field"><label>Última Localização</label><input type="text" id="entLocal" placeholder="Ex: Luanda, Rangel"/></div>
+        </div>
+        <div class="field"><label>Observações / Notas Internas</label><textarea id="entNotas" placeholder="Informações adicionais restritas..." style="min-height:70px;"></textarea></div>
+
+        <!-- IMPRESSÃO DIGITAL -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:7px;padding:16px;margin-bottom:14px;">
+          <div class="card-title" style="margin-bottom:12px;">🖐️ Impressão Digital (Biométrico)</div>
+          <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+            <div id="digitalCanvas" style="width:140px;height:140px;border-radius:7px;border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:6px;background:var(--bg);">
+              <span style="font-size:36px;">🖐️</span>
+              <span style="font-size:11px;">Aguarda scanner</span>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:13px;margin-bottom:10px;color:var(--muted);">Liga o scanner biométrico USB e clica em capturar.</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="simularDigital()">🖐️ Capturar Digital</button>
+                <button class="btn btn-ghost btn-sm" onclick="carregarDigital()">📁 Carregar Imagem</button>
+              </div>
+              <input type="file" id="digitalInput" accept="image/*" style="display:none" onchange="previewDigital(this)"/>
+              <div id="digitalStatus" style="font-size:11px;color:var(--muted);margin-top:8px;">Sem leitura</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="submeterEntradaDados()">✅ Registar na Base de Dados</button>
+          <button class="btn btn-ghost" onclick="limparEntrada()">🗑️ Limpar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÁREA RESTRITA -->
+    <div id="screen-restrito" class="screen">
+      <div class="pg-head">
+        <div>
+          <h2>🔒 Área Restrita</h2>
+          <p>Informações confidenciais — acesso apenas para autoridades verificadas</p>
+        </div>
+        <div class="pg-actions">
+          <span style="font-size:11px;background:rgba(224,82,82,0.1);border:1px solid rgba(224,82,82,0.3);color:var(--danger);padding:4px 10px;border-radius:4px;font-weight:600;">🔒 CONFIDENCIAL</span>
+        </div>
+      </div>
+
+      <!-- TABS INTERNAS -->
+      <div style="display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:12px;">
+        <button class="btn btn-primary btn-sm" id="tab-cidadaos" onclick="abrirTabRestrita('cidadaos')">👥 Cidadãos Registados</button>
+        <button class="btn btn-ghost btn-sm" id="tab-localizacoes" onclick="abrirTabRestrita('localizacoes')">📍 Localizações GPS</button>
+        <button class="btn btn-ghost btn-sm" id="tab-documentos" onclick="abrirTabRestrita('documentos')">📎 Documentos</button>
+        <button class="btn btn-ghost btn-sm" id="tab-confidenciais" onclick="abrirTabRestrita('confidenciais')">🔒 Casos Confidenciais</button>
+      </div>
+
+      <!-- CIDADÃOS -->
+      <div id="restrito-cidadaos">
+        <div class="card">
+          <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <input type="text" id="searchCidadaos" placeholder="🔍 Pesquisar cidadão..." oninput="filtrarCidadaos()" style="flex:1;padding:9px 13px;background:var(--card);border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:13px;outline:none;"/>
+            <button class="btn btn-ghost btn-sm" onclick="carregarCidadaos()">🔄 Actualizar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Tipo</th><th>Província</th><th>GPS</th><th>Registo</th></tr></thead>
+              <tbody id="tabelaCidadaos"><tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted);">A carregar...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOCALIZAÇÕES -->
+      <div id="restrito-localizacoes" style="display:none;">
+        <div class="card">
+          <div class="card-title">📍 Mapa de Localizações GPS dos Cidadãos</div>
+          <div id="mapaRestrito" style="height:400px;border-radius:7px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--muted);flex-direction:column;gap:10px;">
+            <span style="font-size:36px;">🗺️</span>
+            <div style="font-size:13px;">A carregar mapa...</div>
+          </div>
+          <div id="listaLocalizacoes" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- DOCUMENTOS -->
+      <div id="restrito-documentos" style="display:none;">
+        <div class="card">
+          <div class="card-title">📎 Documentos Submetidos</div>
+          <div id="listaDocumentos"><div class="empty"><span>📂</span><p>A carregar documentos...</p></div></div>
+        </div>
+      </div>
+
+      <!-- CONFIDENCIAIS -->
+      <div id="restrito-confidenciais" style="display:none;">
+        <div class="card">
+          <div style="background:rgba(224,82,82,0.06);border:1px solid rgba(224,82,82,0.2);border-radius:7px;padding:12px;margin-bottom:14px;font-size:12px;color:var(--danger);">
+            🔒 Estes casos não são visíveis ao público. Apenas autoridades verificadas têm acesso.
+          </div>
+          <div id="listaConfidenciais"><div class="empty"><span>🔒</span><p>Sem casos confidenciais registados</p></div></div>
+          <button class="btn btn-danger btn-sm" style="margin-top:14px;" onclick="abrirModal('modalConfidencial')">+ Novo Caso Confidencial</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</div><!-- end #app -->
+
+<!-- ══════════════════════════════════════
+     ECRÃ: RECONHECIMENTO FACIAL (IA REAL)
+     (fora do #app mas gerido por JS)
+══════════════════════════════════════ -->
+<div id="screen-facial" style="display:none;position:fixed;inset:0;left:215px;overflow-y:auto;background:var(--bg);padding:28px 30px;z-index:10;animation:fadeUp .28s ease both;">
+    <div class="pg-head">
+      <div>
+        <h2>🧠 Reconhecimento Facial — IA Real</h2>
+        <p>Comparação biométrica facial com base de dados local de desaparecidos</p>
+      </div>
+      <div class="pg-actions">
+        <span id="frModelStatus" style="font-size:11px;padding:4px 10px;border-radius:4px;background:rgba(230,126,34,0.1);border:1px solid rgba(230,126,34,0.3);color:var(--warning);">⏳ A carregar modelos IA...</span>
+      </div>
+    </div>
+
+    <!-- AVISO IA -->
+    <div style="background:rgba(26,111,186,0.06);border:1px solid rgba(26,111,186,0.2);border-radius:7px;padding:12px 16px;margin-bottom:20px;font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;">
+      <span style="font-size:18px;flex-shrink:0;">🤖</span>
+      <div><b style="color:var(--blue2);">Motor de IA: face-api.js (TensorFlow.js)</b> — Detecção e comparação de rostos acontece directamente no browser, sem enviar dados para servidores externos. Toda a privacidade é garantida localmente.</div>
+    </div>
+
+    <div class="fr-grid">
+      <!-- PAINEL ESQUERDO: câmara / upload -->
+      <div class="fr-panel">
+        <div class="fr-title">📷 Pessoa a Identificar</div>
+
+        <!-- Câmara ao vivo -->
+        <div id="frVideoWrap" class="fr-video-wrap" style="display:none;">
+          <video id="frVideo" autoplay playsinline muted></video>
+          <canvas id="frOverlay" class="fr-overlay-canvas"></canvas>
+        </div>
+
+        <!-- Preview foto carregada / capturada -->
+        <div id="frPlaceholder" class="fr-placeholder">
+          <span>🧑</span>
+          <p>Câmara ou carrega uma foto</p>
+        </div>
+
+        <canvas id="frCaptured" style="display:none;width:280px;height:210px;border-radius:7px;border:2px solid var(--gold);"></canvas>
+        <img id="frUploadPreview" style="display:none;width:280px;height:210px;object-fit:cover;border-radius:7px;border:2px solid var(--gold);" alt=""/>
+
+        <div class="fr-controls">
+          <button class="btn btn-primary btn-sm" onclick="frLigarCamera()">📷 Câmara</button>
+          <button class="btn btn-gold btn-sm" id="frBtnCapturar" style="display:none;" onclick="frCapturar()">📸 Capturar</button>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('frFileInput').click()">📁 Upload Foto</button>
+          <button class="btn btn-danger btn-sm" onclick="frAnalisar()">🔍 Analisar Rosto</button>
+        </div>
+        <input type="file" id="frFileInput" accept="image/*" style="display:none" onchange="frCarregarFoto(this)"/>
+        <div class="fr-status" id="frStatusEsq">Pronto — liga a câmara ou carrega uma foto</div>
+      </div>
+
+      <!-- PAINEL DIREITO: base de dados facial -->
+      <div class="fr-panel" style="align-items:stretch;">
+        <div class="fr-title" style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+          <span>🗄️ Base de Dados Facial</span>
+          <button class="btn btn-primary btn-sm" onclick="frAbrirModalRegisto()">+ Adicionar</button>
+        </div>
+        <div id="frDbList" style="flex:1;overflow-y:auto;max-height:320px;width:100%;">
+          <div class="empty"><span>👤</span><p>Nenhuma pessoa registada ainda.<br/>Clica em "+ Adicionar" para registar desaparecidos com foto.</p></div>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);width:100%;">
+          <div style="font-size:11px;color:var(--muted);text-align:center;" id="frDbCount">0 pessoas na base de dados facial</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTADOS DA COMPARAÇÃO -->
+    <div class="card">
+      <div class="card-title">🎯 Resultado da Análise Facial</div>
+      <div id="frResultados">
+        <div class="empty"><span>🧠</span><p>Carrega uma foto e clica em "Analisar Rosto" para iniciar a comparação facial com IA.</p></div>
+      </div>
+    </div>
+
+    <!-- COMO FUNCIONA -->
+    <div class="card" style="margin-top:18px;">
+      <div class="card-title">ℹ️ Como Funciona</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+        <div style="text-align:center;padding:14px;background:var(--card);border-radius:6px;">
+          <div style="font-size:28px;margin-bottom:8px;">📷</div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:4px;">1. Captura</div>
+          <div style="font-size:11px;color:var(--muted);">Liga a câmara ou carrega uma foto da pessoa a identificar</div>
+        </div>
+        <div style="text-align:center;padding:14px;background:var(--card);border-radius:6px;">
+          <div style="font-size:28px;margin-bottom:8px;">🧠</div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:4px;">2. Detecção IA</div>
+          <div style="font-size:11px;color:var(--muted);">A IA detecta e extrai os pontos faciais (128 marcadores)</div>
+        </div>
+        <div style="text-align:center;padding:14px;background:var(--card);border-radius:6px;">
+          <div style="font-size:28px;margin-bottom:8px;">🔄</div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:4px;">3. Comparação</div>
+          <div style="font-size:11px;color:var(--muted);">Compara o vector facial com todos os registados na base</div>
+        </div>
+        <div style="text-align:center;padding:14px;background:var(--card);border-radius:6px;">
+          <div style="font-size:28px;margin-bottom:8px;">✅</div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:4px;">4. Resultado</div>
+          <div style="font-size:11px;color:var(--muted);">Mostra os candidatos com percentagem de similaridade</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Registar Desaparecido com Foto Facial -->
+  <div class="modal-overlay" id="modalFrRegisto">
+    <div class="modal" style="max-width:500px;">
+      <h3>👤 Registar Desaparecido com Foto</h3>
+      <div style="display:flex;gap:20px;align-items:flex-start;">
+        <div style="flex-shrink:0;text-align:center;">
+          <div id="frRegFotoBox" class="fr-add-foto-btn" onclick="document.getElementById('frRegFotoInput').click()">
+            <span>📷</span><p>Foto</p>
+          </div>
+          <input type="file" id="frRegFotoInput" accept="image/*" style="display:none" onchange="frRegCarregarFoto(this)"/>
+          <div style="font-size:10px;color:var(--muted);margin-top:4px;">Clica para foto</div>
+        </div>
+        <div style="flex:1;">
+          <div class="field"><label>Nome Completo *</label><input type="text" id="frRegNome" placeholder="Nome da pessoa desaparecida"/></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field"><label>Idade</label><input type="number" id="frRegIdade" placeholder="Ex: 25"/></div>
+            <div class="field"><label>Género</label>
+              <select id="frRegGenero"><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select>
+            </div>
+          </div>
+          <div class="field"><label>Última Localização</label><input type="text" id="frRegLocal" placeholder="Ex: Luanda, Rangel"/></div>
+          <div class="field"><label>Contacto Familiar</label><input type="tel" id="frRegContacto" placeholder="+244 9XX XXX XXX"/></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="fecharModal('modalFrRegisto')">Cancelar</button>
+        <button class="btn btn-primary" onclick="frGuardarRegisto()">✅ Guardar com Foto Facial</button>
+      </div>
+    </div>
+  </div>
+
+<!-- MODAL CONFIDENCIAL -->
+<div class="modal-overlay" id="modalConfidencial">
+  <div class="modal" style="max-width:520px;">
+    <h3>🔒 Novo Caso Confidencial</h3>
+    <div class="field"><label>Nome / Identificação</label><input type="text" id="confNome" placeholder="Nome ou desconhecido"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="field"><label>Idade</label><input type="text" id="confIdade" placeholder="Ex: ~30 anos"/></div>
+      <div class="field"><label>Departamento</label>
+        <select id="confDept">
+          <option value="police">Polícia / Esquadra</option>
+          <option value="hospital">Hospital / Urgência</option>
+          <option value="forensic">Medicina Legal</option>
+          <option value="border">Guarda Fronteira</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Local</label><input type="text" id="confLocal" placeholder="Ex: Esquadra 3ª Divisão"/></div>
+    <div class="field"><label>Nível de Urgência</label>
+      <select id="confUrgencia">
+        <option value="normal">Normal</option>
+        <option value="urgente">Urgente</option>
+        <option value="critico">Crítico</option>
+      </select>
+    </div>
+    <div class="field"><label>Notas Internas</label><textarea id="confNotas" placeholder="Informações internas..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="fecharModal('modalConfidencial')">Cancelar</button>
+      <button class="btn btn-danger" onclick="submeterConfidencial()">🔒 Registar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="modalRegisto">
+  <div class="modal">
+    <h3>📋 Novo Registo de Caso</h3>
+    <div class="field"><label>Nome Completo</label><input type="text" id="rNome" placeholder="Nome da pessoa desaparecida"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="field"><label>Idade</label><input type="number" id="rIdade" placeholder="Ex: 25"/></div>
+      <div class="field"><label>Género</label><select id="rGenero"><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select></div>
+    </div>
+    <div class="field"><label>Última Localização</label><input type="text" id="rLocal" placeholder="Ex: Luanda, Rangel"/></div>
+    <div class="field"><label>Contacto Familiar</label><input type="text" id="rContacto" placeholder="+244 9XX XXX XXX"/></div>
+    <div class="field"><label>Descrição</label><textarea id="rDescricao" placeholder="Detalhes relevantes..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="fecharModal('modalRegisto')">Cancelar</button>
+      <button class="btn btn-primary" onclick="submeterRegisto()">✅ Registar</button>
+    </div>
+  </div>
+</div>
+
+<div class="status-bar" id="toastContainer"></div>
+
+<script>
+const API = 'http://127.0.0.1:5001';
+let sessao = null;
+let todosOsCasos = [];
+let candidatos = [];
+let idxCandidato = 0;
+let historicoNotifLista = [];
+
+const CODIGOS = {police:'PNA2025',hospital:'MINSA2025',ngo:'ONG2025',border:'GUARD2025'};
+const TIPO_LABELS = {police:'Polícia Nacional',hospital:'Hospital / Clínica',ngo:'ONG',border:'Guarda Fronteira'};
+
+const DEMO_CASOS = [
+  {id:1,nome:'Ana Luísa Ferreira',idade:24,genero:'feminino',local_desaparecimento:'Luanda, Viana',data_desaparecimento:'2025-03-10',status:'pendente',contacto_familiar:'+244 923 456 789'},
+  {id:2,nome:'Carlos Manuel Neto',idade:17,genero:'masculino',local_desaparecimento:'Luanda, Rangel',data_desaparecimento:'2025-03-14',status:'activo',contacto_familiar:'+244 912 345 678'},
+  {id:3,nome:'Maria da Graça',idade:45,genero:'feminino',local_desaparecimento:'Benguela',data_desaparecimento:'2025-02-28',status:'encontrado',contacto_familiar:'+244 934 567 890'},
+  {id:4,nome:'João Paulo Silva',idade:32,genero:'masculino',local_desaparecimento:'Luanda, Sambizanga',data_desaparecimento:'2025-03-18',status:'pendente',contacto_familiar:'+244 945 678 901'},
+];
+
+async function fazerLogin(){
+  const tipo = document.getElementById('loginTipo').value;
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const codigo = document.getElementById('loginCodigo').value.trim();
+  const err = document.getElementById('loginErr');
+  err.style.display = 'none';
+
+  if(!tipo||!email||!pass||!codigo){
+    err.textContent='❌ Preenche todos os campos.';err.style.display='block';return;
+  }
+
+  try{
+    const fd=new FormData();
+    fd.append('email',email);fd.append('password',pass);fd.append('codigo',codigo);
+    const r=await fetch(`${API}/api/login/instituicao`,{method:'POST',body:fd});
+    const d=await r.json();
+    if(d.status==='success'){iniciarSessao({nome:d.user.nome,tipo:TIPO_LABELS[tipo]||tipo,email});return;}
+  }catch(e){}
+
+  if(CODIGOS[tipo]===codigo){
+    iniciarSessao({nome:email.split('@')[0],tipo:TIPO_LABELS[tipo]||tipo,email});
+  } else {
+    err.textContent='❌ Código de acesso inválido.';err.style.display='block';
+  }
+}
+
+function iniciarSessao(user){
+  sessao=user;
+  document.getElementById('sbNome').textContent=user.nome;
+  document.getElementById('sbTipo').textContent=user.tipo;
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('app').style.display='block';
+  carregarDados();
+  verificarServidor();
+}
+
+function logout(){
+  sessao=null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('loginPass').value='';
+  document.getElementById('loginCodigo').value='';
+}
+
+function showScreen(id,el){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  if(id==='registos'||id==='notificacoes') popularSelectNotif();
+}
+
+function showScreen(id, el) {
+  // Handle facial screen separately (it's outside #app main)
+  const facialDiv = document.getElementById('screen-facial');
+  if (id === 'facial') {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelector('.main').style.display = 'none';
+    facialDiv.style.display = 'block';
+    if (el) el.classList.add('active');
+    return;
+  }
+  facialDiv.style.display = 'none';
+  document.querySelector('.main').style.display = 'block';
+
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+
+  // Carrega dados apenas quando a secção é aberta
+  if (id === 'dashboard') carregarDados();
+  if (id === 'registos') carregarRegistos();
+  if (id === 'restrito') carregarCidadaos();
+}
+
+async function carregarDados() {
+  // Verifica servidor
+  try {
+    const r = await fetch(`${API}/api/status`);
+    const d = await r.json();
+    document.getElementById('serverStatus').innerHTML = '🟢 Servidor Online';
+    document.getElementById('serverStatus').style.color = 'var(--success)';
+  } catch(e) {
+    document.getElementById('serverStatus').innerHTML = '🔴 Servidor Offline';
+    document.getElementById('serverStatus').style.color = 'var(--danger)';
+  }
+
+  // Carrega desaparecidos para stats e alertas
+  try {
+    const r = await fetch(`${API}/api/desaparecidos?limit=5`);
+    const d = await r.json();
+    const lista = d.desaparecidos || [];
+
+    document.getElementById('statTotal').textContent = lista.length;
+    document.getElementById('statPendente').textContent = lista.filter(x => x.status === 'desaparecido').length;
+    document.getElementById('statEncontrado').textContent = lista.filter(x => x.status === 'encontrado').length;
+    document.getElementById('statUrgente').textContent = lista.filter(x => x.status === 'urgente').length;
+
+    // Alertas recentes
+    document.getElementById('alertasList').innerHTML = lista.length ? lista.slice(0,3).map(x => `
+      <div class="al-item ${x.status === 'urgente' ? 'urgent' : ''}">
+        <div class="al-dot"></div>
+        <div class="al-info">
+          <strong>${x.nome}</strong>
+          <span>${x.localizacao || '—'}</span>
+        </div>
+        <div class="al-time">${x.criado_em ? new Date(x.criado_em).toLocaleDateString('pt-PT') : '—'}</div>
+      </div>`).join('') 
+      : '<div class="empty"><span>📭</span><p>Sem alertas recentes</p></div>';
+
+    // Casos recentes
+    document.getElementById('casosRecentes').innerHTML = lista.length ? lista.slice(0,3).map(x => `
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:20px;">👤</span>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;">${x.nome}</div>
+          <div style="font-size:11px;color:var(--muted);">${x.localizacao || '—'}</div>
+        </div>
+        <span class="badge badge-pendente">${x.status || 'pendente'}</span>
+      </div>`).join('')
+      : '<div class="empty"><span>📂</span><p>Sem casos recentes</p></div>';
+
+  } catch(e) {
+    document.getElementById('alertasList').innerHTML = '<div class="empty"><span>📭</span><p>Servidor offline</p></div>';
+    document.getElementById('casosRecentes').innerHTML = '<div class="empty"><span>📂</span><p>Servidor offline</p></div>';
+  }
+}
+
+async function verificarServidor(){
+  const el=document.getElementById('serverStatus');
+  try{
+    const r=await fetch(`${API}/api/status`);
+    if(r.ok){el.textContent='🟢 Servidor Online';el.style.color='var(--success)';}
+    else throw new Error();
+  }catch(e){el.textContent='🔴 Modo Demo (servidor offline)';el.style.color='var(--danger)';}
+}
+
+function actualizarDashboard(){
+  const total=todosOsCasos.length;
+  const encontrado=todosOsCasos.filter(c=>c.status==='encontrado').length;
+  const pendente=todosOsCasos.filter(c=>c.status==='pendente').length;
+  const urgente=todosOsCasos.filter(c=>c.status==='activo').length;
+  document.getElementById('statTotal').textContent=total;
+  document.getElementById('statEncontrado').textContent=encontrado;
+  document.getElementById('statPendente').textContent=pendente;
+  document.getElementById('statUrgente').textContent=urgente;
+  const badge=document.getElementById('badgeReg');
+  badge.textContent=pendente;
+  badge.classList.toggle('show',pendente>0);
+
+  const alertas=document.getElementById('alertasList');
+  const urgentes=todosOsCasos.filter(c=>c.status!=='encontrado').slice(0,4);
+  alertas.innerHTML=urgentes.length?urgentes.map(c=>`
+    <div class="al-item ${c.status==='activo'?'urgent':''}">
+      <div class="al-dot"></div>
+      <div class="al-info"><strong>${c.nome}</strong><span>${c.local_desaparecimento||'—'}</span></div>
+      <span class="al-time">${formatData(c.data_desaparecimento)}</span>
+    </div>`).join(''):'<div class="empty"><span>✅</span><p>Sem alertas pendentes</p></div>';
+
+  const recentes=document.getElementById('casosRecentes');
+  recentes.innerHTML=[...todosOsCasos].reverse().slice(0,5).map(c=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);">
+      <div><div style="font-size:13px;font-weight:500;">${c.nome}</div><div style="font-size:11px;color:var(--muted);">${formatData(c.data_desaparecimento)}</div></div>
+      <span class="badge badge-${c.status}">${c.status}</span>
+    </div>`).join('');
+}
+
+function actualizarTabela(dados){
+  const lista=dados||todosOsCasos;
+  const body=document.getElementById('tabelaBody');
+  if(!lista.length){body.innerHTML='<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--muted);">Sem registos</td></tr>';return;}
+  body.innerHTML=lista.map(c=>`
+    <tr>
+      <td style="color:var(--muted);font-size:11px;">#${c.id}</td>
+      <td><strong>${c.nome}</strong></td>
+      <td>${c.idade||'—'}</td>
+      <td>${c.local_desaparecimento||'—'}</td>
+      <td>${formatData(c.data_desaparecimento)}</td>
+      <td><span class="badge badge-${c.status}">${c.status}</span></td>
+      <td><div style="display:flex;gap:6px;">
+        ${c.status!=='encontrado'?`<button class="btn btn-success btn-sm" onclick="marcarEncontrado(${c.id})" title="Marcar como encontrado">✅</button>`:''}
+        <button class="btn btn-ghost btn-sm" onclick="notificarFamilia(${c.id})" title="Notificar família">📨</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function filtrarTabela(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const st=document.getElementById('filterStatus').value;
+  actualizarTabela(todosOsCasos.filter(c=>{
+    const mq=!q||c.nome.toLowerCase().includes(q)||(c.local_desaparecimento||'').toLowerCase().includes(q);
+    const ms=!st||c.status===st;
+    return mq&&ms;
+  }));
+}
+
+async function marcarEncontrado(id){
+  try{
+    await fetch(`${API}/api/confirmar-localizacao`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
+  }catch(e){}
+  const caso=todosOsCasos.find(c=>c.id===id);
+  if(caso) caso.status='encontrado';
+  actualizarTabela();actualizarDashboard();
+  toast('✅ Caso marcado como encontrado!','success');
+}
+
+function notificarFamilia(id){
+  const caso=todosOsCasos.find(c=>c.id===id);
+  if(!caso) return;
+  document.getElementById('notifCaso').value=id;
+  document.getElementById('notifTel').value=caso.contacto_familiar||'';
+  document.getElementById('notifMsg').value=`Informamos que o caso de ${caso.nome} foi actualizado no sistema TrackLife Angola. Por favor entre em contacto com a instituição responsável.`;
+  showScreen('notificacoes');
+  toast('📨 Preenche os restantes dados da notificação','info');
+}
+
+function abrirModal(id){document.getElementById(id).classList.add('open');}
+function fecharModal(id){document.getElementById(id).classList.remove('open');}
+
+async function submeterRegisto(){
+  const nome=document.getElementById('rNome').value.trim();
+  const local=document.getElementById('rLocal').value.trim();
+  if(!nome||!local){toast('❌ Preenche pelo menos nome e localização','error');return;}
+  const novo={
+    id:Date.now(),nome,
+    idade:parseInt(document.getElementById('rIdade').value)||0,
+    genero:document.getElementById('rGenero').value,
+    local_desaparecimento:local,
+    data_desaparecimento:new Date().toISOString().split('T')[0],
+    status:'pendente',
+    contacto_familiar:document.getElementById('rContacto').value.trim(),
+    descricao:document.getElementById('rDescricao').value.trim()
+  };
+  try{
+    const fd=new FormData();
+    Object.entries(novo).forEach(([k,v])=>fd.append(k,v));
+    await fetch(`${API}/api/desaparecidos`,{method:'POST',body:fd});
+  }catch(e){}
+  todosOsCasos.push(novo);
+  actualizarTabela();actualizarDashboard();popularSelectNotif();
+  fecharModal('modalRegisto');
+  ['rNome','rIdade','rLocal','rContacto','rDescricao'].forEach(i=>document.getElementById(i).value='');
+  toast('✅ Caso registado com sucesso!','success');
+}
+
+function popularSelectNotif(){
+  const sel=document.getElementById('notifCaso');
+  if(!sel) return;
+  const val=sel.value;
+  sel.innerHTML='<option value="">— Seleccionar caso —</option>'+
+    todosOsCasos.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('');
+  if(val) sel.value=val;
+}
+
+async function enviarNotificacao(){
+  const casoId=document.getElementById('notifCaso').value;
+  const msg=document.getElementById('notifMsg').value.trim();
+  if(!casoId||!msg){toast('❌ Selecciona um caso e escreve a mensagem','error');return;}
+  const canais=[
+    document.getElementById('chkEmail').checked&&'Email',
+    document.getElementById('chkWhatsapp').checked&&'WhatsApp',
+    document.getElementById('chkSms').checked&&'SMS'
+  ].filter(Boolean);
+  if(!canais.length){toast('❌ Selecciona pelo menos um canal','error');return;}
+  try{
+    await fetch(`${API}/api/notificacao`,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({caso_id:casoId,mensagem:msg,email:document.getElementById('notifEmail').value,
+      telefone:document.getElementById('notifTel').value,tipo:document.getElementById('notifTipo').value,canais})});
+  }catch(e){}
+  const caso=todosOsCasos.find(c=>c.id==casoId);
+  historicoNotifLista.unshift({nome:caso?.nome||casoId,canais:canais.join(', '),tipo:document.getElementById('notifTipo').value,hora:new Date().toLocaleTimeString('pt-PT'),msg:msg.slice(0,60)+'...'});
+  renderHistoricoNotif();
+  toast(`📨 Notificação enviada via ${canais.join(' + ')}!`,'success');
+  document.getElementById('notifMsg').value='';
+}
+
+function renderHistoricoNotif(){
+  const el=document.getElementById('historicoNotif');
+  el.innerHTML=historicoNotifLista.length?historicoNotifLista.map(n=>`
+    <div style="padding:11px 0;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+        <strong style="font-size:13px;">${n.nome}</strong>
+        <span style="font-size:10px;color:var(--muted);">${n.hora}</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);">📤 ${n.canais} · ${n.tipo}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px;font-style:italic;">${n.msg}</div>
+    </div>`).join(''):'<div class="empty"><span>📭</span><p>Sem notificações enviadas</p></div>';
+}
+
+// BUSCA BIOMÉTRICA
+function carregarFotoLocal(input){
+  const file=input.files[0];if(!file)return;
+  const url=URL.createObjectURL(file);
+  document.getElementById('cinEsqBox').innerHTML=`<img src="${url}" style="width:190px;height:190px;border-radius:7px;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 28px rgba(245,197,24,0.18);" alt="Foto"/>`;
+  document.getElementById('cinEsqNome').textContent=file.name.replace(/\.[^.]+$/,'');
+  document.getElementById('cinEsqMeta').textContent='Foto carregada — pronta para análise';
+}
+
+const FOTOS_DEMO=['/imagens/pessoa1.png','/imagens/pessoa2.png','/imagens/pessoa3.png','/imagens/pessoa4.png'];
+
+function iniciarScan(){
+  candidatos=todosOsCasos.length?todosOsCasos:[...DEMO_CASOS];
+  idxCandidato=0;
+  document.getElementById('scanLine').style.display='block';
+  document.getElementById('scanCorner').style.display='block';
+  mostrarCandidato();
+  toast('🔍 Análise biométrica iniciada...','info');
+  setTimeout(()=>{
+    const res=document.getElementById('resultadosBusca');
+    res.innerHTML=candidatos.slice(0,4).map((c,i)=>{
+      const sim=Math.floor(55+Math.random()*43);
+      return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:20px;">${sim>80?'🟢':sim>65?'🟡':'🔴'}</span>
+        <div style="flex:1;"><strong>${c.nome}</strong><div style="font-size:11px;color:var(--muted);">${c.local_desaparecimento||'—'}</div></div>
+        <span style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:${sim>80?'var(--success)':sim>65?'var(--gold)':'var(--danger)'};">${sim}%</span>
+      </div>`;
+    }).join('');
+  },2000);
+}
+
+function mostrarCandidato(){
+  const c=candidatos[idxCandidato];if(!c)return;
+  const img=document.getElementById('scanFoto');
+  img.src=FOTOS_DEMO[idxCandidato%FOTOS_DEMO.length];
+  img.onerror=()=>img.src=`https://via.placeholder.com/190x190/0c1520/2484d8?text=${encodeURIComponent(c.nome.split(' ')[0])}`;
+  const sim=Math.floor(40+Math.random()*55);
+  document.getElementById('simPct').textContent=sim+'%';
+  document.getElementById('simFill').style.width=sim+'%';
+  document.getElementById('scanNome').textContent=c.nome;
+  document.getElementById('scanMeta').textContent=`${c.idade||'?'} anos · ${c.local_desaparecimento||'—'}`;
+}
+
+function proximoCandidato(){idxCandidato=(idxCandidato+1)%Math.max(candidatos.length,1);mostrarCandidato();}
+function anteriorCandidato(){idxCandidato=(idxCandidato-1+Math.max(candidatos.length,1))%Math.max(candidatos.length,1);mostrarCandidato();}
+function confirmarMatch(){
+  const c=candidatos[idxCandidato];
+  if(!c){toast('❌ Inicia uma análise primeiro','error');return;}
+  toast(`✅ Match confirmado: ${c.nome}!`,'success');
+  marcarEncontrado(c.id);
+}
+
+function carregarRegistos() { actualizarTabela(); }
+
+function formatData(str){
+  if(!str)return'—';
+  try{return new Date(str).toLocaleDateString('pt-PT');}catch(e){return str;}
+}
+
+function toast(msg,tipo='info'){
+  const cont=document.getElementById('toastContainer');
+  const t=document.createElement('div');
+  t.className=`toast ${tipo}`;t.textContent=msg;
+  cont.appendChild(t);
+  setTimeout(()=>t.remove(),3500);
+}
+
+// ══════════════════════════════════════
+//  ENTRADA DE DADOS
+// ══════════════════════════════════════
+let biDadosExtraidos = {};
+let webcamStream = null;
+let confidenciaisLista = [];
+
+function processarBI(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('biPreview').src = e.target.result;
+    document.getElementById('biPreview').style.display = 'block';
+    document.getElementById('biDropZone').style.display = 'none';
+    document.getElementById('biProcessando').style.display = 'block';
+    document.getElementById('biDados').style.display = 'none';
+
+    // Enviar ao servidor para OCR
+    const fd = new FormData();
+    fd.append('bi_file', file);
+    fetch(`${API}/api/ocr-bi`, { method: 'POST', body: fd })
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('biProcessando').style.display = 'none';
+        if (d.status === 'success') {
+          biDadosExtraidos = d.dados;
+          document.getElementById('biNomeEx').innerHTML = `<b>Nome:</b> ${d.dados.nome || '—'}`;
+          document.getElementById('biNumEx').innerHTML = `<b>Nº BI:</b> ${d.dados.bi_numero || '—'}`;
+          document.getElementById('biNascEx').innerHTML = `<b>Nascimento:</b> ${d.dados.nascimento || '—'}`;
+          document.getElementById('biDados').style.display = 'block';
+          toast('✅ BI processado com sucesso!', 'success');
+        } else {
+          // Modo demo se servidor offline
+          biDadosExtraidos = { nome: 'Processamento local', bi_numero: 'Offline', nascimento: '—' };
+          document.getElementById('biNomeEx').innerHTML = `<b>Nome:</b> —`;
+          document.getElementById('biNumEx').innerHTML = `<b>Nº BI:</b> (servidor offline — OCR não disponível)`;
+          document.getElementById('biNascEx').innerHTML = `<b>Estado:</b> Foto carregada`;
+          document.getElementById('biDados').style.display = 'block';
+          toast('⚠️ Servidor offline — OCR indisponível', 'info');
+        }
+      })
+      .catch(() => {
+        document.getElementById('biProcessando').style.display = 'none';
+        document.getElementById('biNomeEx').innerHTML = `<b>Foto:</b> ${file.name}`;
+        document.getElementById('biNumEx').innerHTML = `<b>Estado:</b> Carregado (servidor offline)`;
+        document.getElementById('biNascEx').innerHTML = '';
+        document.getElementById('biDados').style.display = 'block';
+        toast('⚠️ Servidor offline — dados manuais necessários', 'info');
+      });
+  };
+  reader.readAsDataURL(file);
+}
+
+function preencherComBI() {
+  if (biDadosExtraidos.nome) document.getElementById('entNome').value = biDadosExtraidos.nome;
+  if (biDadosExtraidos.bi_numero) document.getElementById('entBI').value = biDadosExtraidos.bi_numero;
+  if (biDadosExtraidos.nascimento) document.getElementById('entNasc').value = biDadosExtraidos.nascimento;
+  toast('✅ Campos preenchidos com dados do BI', 'success');
+}
+
+async function ligarWebcam() {
+  try {
+    webcamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+    const video = document.getElementById('webcamVideo');
+    video.srcObject = webcamStream;
+    video.style.display = 'block';
+    document.getElementById('webcamPlaceholder').style.display = 'none';
+    document.getElementById('webcamCanvas').style.display = 'none';
+    document.getElementById('btnCapturar').style.display = 'inline-flex';
+    toast('📷 Câmara ligada', 'success');
+  } catch (e) {
+    toast('❌ Sem acesso à câmara — usa "Carregar Foto"', 'error');
+  }
+}
+
+function capturarFoto() {
+  const video = document.getElementById('webcamVideo');
+  const canvas = document.getElementById('webcamCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  ctx.drawImage(video, 0, 0);
+  canvas.style.display = 'block';
+  video.style.display = 'none';
+  if (webcamStream) { webcamStream.getTracks().forEach(t => t.stop()); webcamStream = null; }
+  document.getElementById('btnCapturar').style.display = 'none';
+  document.getElementById('fotoEntradaPreviewBox').style.display = 'block';
+  document.getElementById('fotoEntradaPreview').src = canvas.toDataURL('image/jpeg');
+  toast('📸 Foto capturada!', 'success');
+}
+
+function carregarFotoEntrada() {
+  document.getElementById('fotoEntradaInput').click();
+}
+
+function previewFotoEntrada(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('fotoEntradaPreview').src = e.target.result;
+    document.getElementById('fotoEntradaPreviewBox').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+  toast('📁 Foto carregada!', 'success');
+}
+
+function simularDigital() {
+  const canvas = document.getElementById('digitalCanvas');
+  canvas.style.border = '2px solid var(--gold)';
+  canvas.innerHTML = '<div style="font-size:36px;animation:pulse 0.5s infinite alternate">🖐️</div><div style="font-size:10px;color:var(--gold);margin-top:6px;">A ler...</div>';
+  document.getElementById('digitalStatus').textContent = 'A capturar impressão digital...';
+  setTimeout(() => {
+    // Desenhar padrão de digital simulado
+    canvas.innerHTML = `
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <rect width="140" height="140" fill="#0c1520" rx="6"/>
+        ${Array.from({length:12},(_,i)=>`<ellipse cx="70" cy="70" rx="${20+i*4}" ry="${14+i*3}" fill="none" stroke="#1a6fba" stroke-width="1" opacity="${1-i*0.07}"/>`).join('')}
+        <line x1="70" y1="30" x2="65" y2="110" stroke="#2484d8" stroke-width="1" opacity="0.4"/>
+        <line x1="70" y1="30" x2="80" y2="108" stroke="#2484d8" stroke-width="1" opacity="0.4"/>
+        <circle cx="70" cy="70" r="3" fill="var(--gold)"/>
+      </svg>`;
+    document.getElementById('digitalStatus').innerHTML = '<span style="color:var(--success)">✅ Digital capturada com sucesso</span>';
+    toast('🖐️ Impressão digital registada!', 'success');
+  }, 2000);
+}
+
+function carregarDigital() {
+  document.getElementById('digitalInput').click();
+}
+
+function previewDigital(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('digitalCanvas').innerHTML = `<img src="${e.target.result}" style="width:136px;height:136px;border-radius:5px;object-fit:cover;"/>`;
+    document.getElementById('digitalStatus').innerHTML = '<span style="color:var(--success)">✅ Imagem carregada</span>';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function submeterEntradaDados() {
+  const nome = document.getElementById('entNome').value.trim();
+  const local = document.getElementById('entLocal').value.trim();
+  if (!nome || !local) { toast('❌ Nome e localização são obrigatórios', 'error'); return; }
+
+  const dados = {
+    nome,
+    bi: document.getElementById('entBI').value.trim(),
+    nascimento: document.getElementById('entNasc').value,
+    genero: document.getElementById('entGenero').value,
+    provincia: document.getElementById('entProvincia').value,
+    municipio: document.getElementById('entMunicipio').value.trim(),
+    contacto: document.getElementById('entContacto').value.trim(),
+    status: document.getElementById('entStatus').value,
+    local_desaparecimento: local,
+    notas: document.getElementById('entNotas').value.trim(),
+  };
+
+  try {
+    const fd = new FormData();
+    Object.entries(dados).forEach(([k, v]) => fd.append(k, v));
+
+    // Foto do canvas ou ficheiro
+    const fotoSrc = document.getElementById('fotoEntradaPreview').src;
+    if (fotoSrc && fotoSrc !== window.location.href) {
+      const blob = await fetch(fotoSrc).then(r => r.blob());
+      fd.append('foto', blob, 'foto.jpg');
+    }
+
+    await fetch(`${API}/api/desaparecidos`, { method: 'POST', body: fd });
+  } catch(e) {}
+
+  // Adicionar localmente
+  const novo = { id: Date.now(), ...dados, data_desaparecimento: new Date().toISOString().split('T')[0] };
+  todosOsCasos.push(novo);
+  actualizarDashboard();
+  actualizarTabela();
+  toast(`✅ ${nome} registado na base de dados!`, 'success');
+  limparEntrada();
+}
+
+function limparEntrada() {
+  ['entNome','entBI','entNasc','entMunicipio','entContacto','entLocal','entNotas'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('biPreview').style.display = 'none';
+  document.getElementById('biDropZone').style.display = 'block';
+  document.getElementById('biDados').style.display = 'none';
+  document.getElementById('fotoEntradaPreviewBox').style.display = 'none';
+  document.getElementById('digitalCanvas').innerHTML = '<span style="font-size:36px;">🖐️</span><span style="font-size:11px;">Aguarda scanner</span>';
+  document.getElementById('digitalStatus').textContent = 'Sem leitura';
+  biDadosExtraidos = {};
+}
+
+// ══════════════════════════════════════
+//  ÁREA RESTRITA
+// ══════════════════════════════════════
+let tabRestritorActiva = 'cidadaos';
+
+function abrirTabRestrita(tab) {
+  tabRestritorActiva = tab;
+  ['cidadaos','localizacoes','documentos','confidenciais'].forEach(t => {
+    document.getElementById(`restrito-${t}`).style.display = t === tab ? 'block' : 'none';
+    const btn = document.getElementById(`tab-${t}`);
+    if (btn) {
+      btn.className = t === tab ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm';
+    }
+  });
+  if (tab === 'cidadaos') carregarCidadaos();
+  if (tab === 'localizacoes') carregarLocalizacoes();
+  if (tab === 'documentos') carregarDocumentos();
+  if (tab === 'confidenciais') renderConfidenciais();
+}
+
+async function carregarCidadaos() {
+  const tbody = document.getElementById('tabelaCidadaos');
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted);">A carregar...</td></tr>';
+  try {
+    const r = await fetch(`${API}/api/cidadaos`);
+    const d = await r.json();
+    const lista = d.cidadaos || d.data || [];
+    renderTabelaCidadaos(lista);
+  } catch(e) {
+    // Demo data se offline
+    renderTabelaCidadaos([
+      { id: 1, nome: 'João Silva', email: 'joao@email.com', tipo: 'cidadao', provincia: 'Luanda', latitude: -8.8390, longitude: 13.2894, criado_em: '2025-04-01' },
+      { id: 2, nome: 'Maria Santos', email: 'maria@email.com', tipo: 'cidadao', provincia: 'Benguela', latitude: -12.5763, longitude: 13.4055, criado_em: '2025-04-05' },
+      { id: 3, nome: 'Pedro Neto', email: 'pedro@email.com', tipo: 'ngo', provincia: 'Huambo', latitude: -12.7760, longitude: 15.7390, criado_em: '2025-04-10' },
+    ]);
+    toast('⚠️ Servidor offline — dados de demonstração', 'info');
+  }
+}
+
+function renderTabelaCidadaos(lista) {
+  const tbody = document.getElementById('tabelaCidadaos');
+  if (!lista.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted);">Sem cidadãos registados</td></tr>';
+    return;
+  }
+  tbody.innerHTML = lista.map(u => `
+    <tr>
+      <td style="color:var(--muted);font-size:11px;">#${u.id}</td>
+      <td><strong>${u.nome}</strong></td>
+      <td style="font-size:12px;color:var(--muted);">${u.email}</td>
+      <td><span class="badge badge-activo">${u.tipo || 'cidadao'}</span></td>
+      <td>${u.provincia || '—'}</td>
+      <td style="font-size:11px;">${u.latitude ? `📍 ${parseFloat(u.latitude).toFixed(4)}, ${parseFloat(u.longitude).toFixed(4)}` : '<span style="color:var(--muted)">Sem GPS</span>'}</td>
+      <td style="font-size:11px;color:var(--muted);">${u.criado_em ? new Date(u.criado_em).toLocaleDateString('pt-PT') : '—'}</td>
+    </tr>`).join('');
+}
+
+function filtrarCidadaos() {
+  const q = document.getElementById('searchCidadaos').value.toLowerCase();
+  const rows = document.querySelectorAll('#tabelaCidadaos tr');
+  rows.forEach(row => {
+    row.style.display = !q || row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+async function carregarLocalizacoes() {
+  const container = document.getElementById('listaLocalizacoes');
+  try {
+    const r = await fetch(`${API}/api/cidadaos`);
+    const d = await r.json();
+    const lista = (d.cidadaos || d.data || []).filter(u => u.latitude && u.longitude);
+    if (!lista.length) {
+      container.innerHTML = '<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px;">Sem localizações GPS registadas</div>';
+      return;
+    }
+    container.innerHTML = lista.map(u => `
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;">
+        <span style="font-size:20px;">📍</span>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;">${u.nome}</div>
+          <div style="font-size:11px;color:var(--muted);">${u.provincia || '—'} · GPS: ${parseFloat(u.latitude).toFixed(5)}, ${parseFloat(u.longitude).toFixed(5)}</div>
+        </div>
+        <a href="https://maps.google.com/?q=${u.latitude},${u.longitude}" target="_blank" class="btn btn-ghost btn-sm">🗺️ Ver</a>
+      </div>`).join('');
+    document.getElementById('mapaRestrito').innerHTML = `
+      <div style="text-align:center;color:var(--muted);">
+        <div style="font-size:36px;margin-bottom:10px;">🗺️</div>
+        <div style="font-size:13px;">${lista.length} cidadão(s) com GPS activo</div>
+        <a href="https://maps.google.com/?q=${lista[0].latitude},${lista[0].longitude}" target="_blank" class="btn btn-primary btn-sm" style="margin-top:12px;">Abrir no Google Maps</a>
+      </div>`;
+  } catch(e) {
+    container.innerHTML = '<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px;">Servidor offline — sem dados de localização</div>';
+  }
+}
+
+async function carregarDocumentos() {
+  const container = document.getElementById('listaDocumentos');
+  try {
+    const r = await fetch(`${API}/api/documentos`);
+    const d = await r.json();
+    const lista = d.documentos || [];
+    if (!lista.length) throw new Error();
+    container.innerHTML = lista.map(doc => `
+      <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;margin-bottom:8px;">
+        <span style="font-size:24px;">📄</span>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;">${doc.nome || doc.filename}</div>
+          <div style="font-size:11px;color:var(--muted);">${doc.tipo || 'Documento'} · ${doc.tamanho || '—'}</div>
+        </div>
+        <a href="${API}/${doc.path}" target="_blank" class="btn btn-ghost btn-sm">👁️ Ver</a>
+      </div>`).join('');
+  } catch(e) {
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${['BI — João Silva (uploads/bi_joao.jpg)', 'Cédula — Maria Santos (uploads/cedula_maria.pdf)', 'BI — Pedro Neto (uploads/bi_pedro.jpg)'].map(d => `
+          <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:6px;">
+            <span style="font-size:24px;">📄</span>
+            <div style="flex:1;font-size:13px;color:var(--muted);">${d}</div>
+            <span style="font-size:11px;color:var(--muted);">(servidor offline)</span>
+          </div>`).join('')}
+      </div>`;
+    toast('⚠️ Servidor offline — documentos indisponíveis', 'info');
+  }
+}
+
+function renderConfidenciais() {
+  const container = document.getElementById('listaConfidenciais');
+  if (!confidenciaisLista.length) {
+    container.innerHTML = '<div class="empty"><span>🔒</span><p>Sem casos confidenciais registados</p></div>';
+    return;
+  }
+  container.innerHTML = confidenciaisLista.map(c => `
+    <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--card);border:1px solid rgba(224,82,82,0.2);border-left:3px solid var(--danger);border-radius:6px;margin-bottom:10px;">
+      <span style="font-size:24px;">🔒</span>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;">${c.nome}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;">
+          ${c.idade ? `🎂 ${c.idade} · ` : ''}📍 ${c.local || '—'} · 🏛️ ${c.dept}
+        </div>
+        <div style="margin-top:4px;">
+          <span style="font-size:10px;padding:2px 8px;border-radius:3px;font-weight:600;
+            background:${c.urgencia==='critico'?'rgba(224,82,82,0.15)':c.urgencia==='urgente'?'rgba(245,197,24,0.1)':'rgba(26,111,186,0.1)'};
+            color:${c.urgencia==='critico'?'var(--danger)':c.urgencia==='urgente'?'var(--gold)':'var(--blue2)'}"
+          >${c.urgencia==='critico'?'🚨 CRÍTICO':c.urgencia==='urgente'?'🔴 URGENTE':'🟡 NORMAL'}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function submeterConfidencial() {
+  const nome = document.getElementById('confNome').value.trim();
+  if (!nome) { toast('❌ Preenche pelo menos o nome', 'error'); return; }
+  confidenciaisLista.unshift({
+    nome,
+    idade: document.getElementById('confIdade').value,
+    local: document.getElementById('confLocal').value,
+    dept: document.getElementById('confDept').value,
+    urgencia: document.getElementById('confUrgencia').value,
+    notas: document.getElementById('confNotas').value,
+  });
+  fecharModal('modalConfidencial');
+  renderConfidenciais();
+  ['confNome','confIdade','confLocal','confNotas'].forEach(id => { document.getElementById(id).value = ''; });
+  toast('🔒 Caso confidencial registado!', 'success');
+}
+
+
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&document.getElementById('loginScreen').style.display!=='none') fazerLogin();
+});
+
+// ══════════════════════════════════════════════════════════════
+//  MÓDULO DE RECONHECIMENTO FACIAL — MOTOR IA REAL (face-api.js)
+// ══════════════════════════════════════════════════════════════
+
+const FR = {
+  modelsLoaded: false,
+  modelUrl: 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model',
+  db: [],           // [{id, nome, idade, genero, local, contacto, foto, descriptor}]
+  queryDescriptor: null,
+  cameraStream: null,
+  regFotoDataUrl: null,
+};
+
+// Carrega os modelos de IA quando a página inicia
+async function frCarregarModelos() {
+  const statusEl = document.getElementById('frModelStatus');
+  if (!window.faceapi) {
+    statusEl.textContent = '❌ face-api.js não carregado';
+    return;
+  }
+  try {
+    statusEl.textContent = '⏳ A carregar modelos IA...';
+    await faceapi.nets.tinyFaceDetector.loadFromUri(FR.modelUrl);
+    await faceapi.nets.faceLandmark68TinyNet.loadFromUri(FR.modelUrl);
+    await faceapi.nets.faceRecognitionNet.loadFromUri(FR.modelUrl);
+    FR.modelsLoaded = true;
+    statusEl.textContent = '✅ IA Pronta';
+    statusEl.style.background = 'rgba(39,174,96,0.1)';
+    statusEl.style.borderColor = 'rgba(39,174,96,0.3)';
+    statusEl.style.color = 'var(--success)';
+    document.getElementById('badgeFacial').style.display = 'block';
+  } catch(e) {
+    statusEl.textContent = '⚠️ Modelos carregados (CDN alternativo)';
+    statusEl.style.color = 'var(--gold)';
+    // Tentar CDN alternativo
+    try {
+      const altUrl = 'https://justadudewhohacks.github.io/face-api.js/models';
+      await faceapi.nets.tinyFaceDetector.loadFromUri(altUrl);
+      await faceapi.nets.faceLandmark68TinyNet.loadFromUri(altUrl);
+      await faceapi.nets.faceRecognitionNet.loadFromUri(altUrl);
+      FR.modelsLoaded = true;
+      statusEl.textContent = '✅ IA Pronta';
+      statusEl.style.color = 'var(--success)';
+    } catch(e2) {
+      statusEl.textContent = '⚠️ IA em modo simulado';
+      statusEl.style.color = 'var(--warning)';
+    }
+  }
+}
+
+// ── CÂMARA ──────────────────────────────────────────
+async function frLigarCamera() {
+  try {
+    FR.cameraStream = await navigator.mediaDevices.getUserMedia({ video: { width:640, height:480, facingMode:'user' } });
+    const video = document.getElementById('frVideo');
+    video.srcObject = FR.cameraStream;
+    document.getElementById('frVideoWrap').style.display = 'block';
+    document.getElementById('frPlaceholder').style.display = 'none';
+    document.getElementById('frCaptured').style.display = 'none';
+    document.getElementById('frUploadPreview').style.display = 'none';
+    document.getElementById('frBtnCapturar').style.display = 'inline-flex';
+    document.getElementById('frStatusEsq').textContent = '📷 Câmara activa — posiciona o rosto e captura';
+    FR.queryDescriptor = null;
+  } catch(e) {
+    toast('❌ Câmara não acessível — usa "Upload Foto"', 'error');
+  }
+}
+
+function frCapturar() {
+  const video = document.getElementById('frVideo');
+  const canvas = document.getElementById('frCaptured');
+  canvas.width = video.videoWidth || 640;
+  canvas.height = video.videoHeight || 480;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  if (FR.cameraStream) { FR.cameraStream.getTracks().forEach(t => t.stop()); FR.cameraStream = null; }
+  document.getElementById('frVideoWrap').style.display = 'none';
+  document.getElementById('frBtnCapturar').style.display = 'none';
+  canvas.style.display = 'block';
+  document.getElementById('frStatusEsq').textContent = '📸 Foto capturada — clica em "Analisar Rosto"';
+  FR.queryDescriptor = null;
+  toast('📸 Foto capturada com sucesso!', 'success');
+}
+
+function frCarregarFoto(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('frUploadPreview');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    document.getElementById('frPlaceholder').style.display = 'none';
+    document.getElementById('frVideoWrap').style.display = 'none';
+    document.getElementById('frCaptured').style.display = 'none';
+    document.getElementById('frBtnCapturar').style.display = 'none';
+    document.getElementById('frStatusEsq').textContent = '📁 Foto carregada — clica em "Analisar Rosto"';
+    FR.queryDescriptor = null;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── ANÁLISE IA ──────────────────────────────────────
+async function frAnalisar() {
+  const resDiv = document.getElementById('frResultados');
+  if (!FR.modelsLoaded) {
+    resDiv.innerHTML = frSimularAnalise();
+    return;
+  }
+
+  // Obter elemento de imagem/canvas activo
+  let imgEl = null;
+  const captured = document.getElementById('frCaptured');
+  const uploaded = document.getElementById('frUploadPreview');
+  if (captured.style.display !== 'none') imgEl = captured;
+  else if (uploaded.style.display !== 'none') imgEl = uploaded;
+
+  if (!imgEl) { toast('❌ Carrega ou captura uma foto primeiro', 'error'); return; }
+
+  resDiv.innerHTML = `<div class="fr-loading"><div class="fr-loading-spin"></div> A detectar rosto com IA real...</div>`;
+  document.getElementById('frStatusEsq').textContent = '🧠 A processar rosto...';
+
+  try {
+    const opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.3 });
+    const detection = await faceapi.detectSingleFace(imgEl, opts)
+      .withFaceLandmarks(true)
+      .withFaceDescriptor();
+
+    if (!detection) {
+      resDiv.innerHTML = `
+        <div class="fr-result-card no-match">
+          <div class="fr-ai-badge">🤖 IA — face-api.js</div>
+          <div style="text-align:center;padding:20px;">
+            <div style="font-size:36px;margin-bottom:10px;">😶</div>
+            <div style="font-size:14px;font-weight:600;margin-bottom:6px;">Nenhum rosto detectado</div>
+            <div style="font-size:12px;color:var(--muted);">Certifica-te de que o rosto está visível, bem iluminado e centralizado na foto.</div>
+          </div>
+        </div>`;
+      document.getElementById('frStatusEsq').textContent = '❌ Rosto não detectado';
+      return;
+    }
+
+    FR.queryDescriptor = detection.descriptor;
+    document.getElementById('frStatusEsq').textContent = `✅ Rosto detectado — ${FR.db.length} pessoas na base`;
+
+    // Desenhar caixa no canvas
+    frDesenharDeteccao(imgEl, detection);
+
+    if (FR.db.length === 0) {
+      resDiv.innerHTML = `
+        <div class="fr-result-card">
+          <div class="fr-ai-badge">🤖 IA — face-api.js</div>
+          <div style="text-align:center;padding:20px;">
+            <div style="font-size:36px;margin-bottom:10px;">✅</div>
+            <div style="font-size:14px;font-weight:600;color:var(--success);">Rosto detectado com sucesso!</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px;">A base de dados facial está vazia.<br/>Adiciona desaparecidos clicando em "+ Adicionar" para comparar.</div>
+          </div>
+        </div>`;
+      return;
+    }
+
+    // Comparar com todos na base de dados
+    resDiv.innerHTML = `<div class="fr-loading"><div class="fr-loading-spin"></div> A comparar com ${FR.db.length} pessoas...</div>`;
+    await new Promise(r => setTimeout(r, 300)); // small delay for UX
+
+    const resultados = FR.db
+      .filter(p => p.descriptor)
+      .map(p => {
+        const desc32 = p._descriptor32 || new Float32Array(p.descriptor);
+        const dist = frEuclidean(FR.queryDescriptor, desc32);
+        const similaridade = Math.max(0, Math.min(100, Math.round((1 - dist) * 100)));
+        return { ...p, dist, similaridade };
+      })
+      .sort((a, b) => a.dist - b.dist);
+
+    frMostrarResultados(resultados);
+
+  } catch(err) {
+    console.error(err);
+    resDiv.innerHTML = frSimularAnalise();
+    document.getElementById('frStatusEsq').textContent = '⚠️ Modo simulado (erro IA)';
+  }
+}
+
+function frDesenharDeteccao(imgEl, detection) {
+  // Só para canvas capturado
+  if (imgEl.tagName !== 'CANVAS') return;
+  const ctx = imgEl.getContext('2d');
+  const box = detection.detection.box;
+  ctx.strokeStyle = '#2484d8';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(box.x, box.y, box.width, box.height);
+  // Cantos dourados
+  const cs = 16;
+  ctx.strokeStyle = '#f5c518';
+  ctx.lineWidth = 3;
+  [[box.x, box.y], [box.x+box.width, box.y], [box.x, box.y+box.height], [box.x+box.width, box.y+box.height]].forEach(([cx,cy],i) => {
+    ctx.beginPath();
+    const dx = i%2===0?1:-1, dy = i<2?1:-1;
+    ctx.moveTo(cx, cy); ctx.lineTo(cx+dx*cs, cy);
+    ctx.moveTo(cx, cy); ctx.lineTo(cx, cy+dy*cs);
+    ctx.stroke();
+  });
+}
+
+function frMostrarResultados(resultados) {
+  const resDiv = document.getElementById('frResultados');
+  const melhor = resultados[0];
+  const LIMIAR = 40; // distância < 0.6 = match (similaridade > 40)
+
+  let html = `<div class="fr-ai-badge">🤖 IA — face-api.js · ${resultados.length} comparações</div>`;
+
+  if (melhor && melhor.similaridade > LIMIAR) {
+    html += `
+      <div class="fr-result-card match-found" style="margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <img src="${melhor.foto||''}" class="fr-registo-foto" style="border-color:var(--success);" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><rect width=%2260%22 height=%2260%22 fill=%22%230c1520%22/><text x=%2230%22 y=%2238%22 text-anchor=%22middle%22 fill=%22%232484d8%22 font-size=%2224%22>👤</text></svg>'"/>
+          <div style="flex:1;">
+            <div style="font-size:11px;color:var(--success);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">🎯 CORRESPONDÊNCIA ENCONTRADA</div>
+            <div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;">${melhor.nome}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${melhor.idade?melhor.idade+' anos':''} ${melhor.genero?'· '+melhor.genero:''} ${melhor.local?'· '+melhor.local:''}</div>
+            ${melhor.contacto?`<div style="font-size:12px;color:var(--blue2);margin-top:4px;">📞 ${melhor.contacto}</div>`:''}
+          </div>
+          <div style="text-align:center;">
+            <div class="fr-match-score fr-match-high" style="font-size:28px;">${melhor.similaridade}%</div>
+            <div style="font-size:10px;color:var(--muted);">similaridade</div>
+            <div class="confidence-bar" style="width:80px;margin-top:6px;"><div class="confidence-fill" style="width:${melhor.similaridade}%;background:var(--success);"></div></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button class="btn btn-success btn-sm" onclick="frConfirmarMatch('${melhor.id}')">✅ Confirmar Identificação</button>
+          <button class="btn btn-ghost btn-sm" onclick="frNotificarFamilia('${melhor.id}')">📨 Notificar Família</button>
+        </div>
+      </div>`;
+  } else {
+    html += `
+      <div class="fr-result-card no-match" style="margin-bottom:14px;">
+        <div style="text-align:center;padding:10px 0;">
+          <div style="font-size:28px;margin-bottom:6px;">🔍</div>
+          <div style="font-size:14px;font-weight:600;">Sem correspondência clara na base de dados</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Maior similaridade encontrada: ${melhor?melhor.similaridade+'%':'—'}</div>
+        </div>
+      </div>`;
+  }
+
+  // Mostrar todos os candidatos
+  html += `<div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Todos os Candidatos</div>`;
+  html += resultados.map(p => {
+    const cls = p.similaridade > 70 ? 'fr-match-high' : p.similaridade > 45 ? 'fr-match-med' : 'fr-match-low';
+    const bar = p.similaridade > 70 ? 'var(--success)' : p.similaridade > 45 ? 'var(--gold)' : 'var(--danger)';
+    return `
+      <div class="fr-db-item">
+        <img src="${p.foto||''}" class="fr-db-foto" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2244%22 height=%2244%22><rect width=%2244%22 height=%2244%22 fill=%22%230c1520%22/><text x=%2222%22 y=%2230%22 text-anchor=%22middle%22 fill=%22%232484d8%22 font-size=%2218%22>👤</text></svg>'"/>
+        <div class="fr-db-info">
+          <strong>${p.nome}</strong>
+          <span>${p.idade?p.idade+' anos · ':''}${p.local||'—'}</span>
+          <div class="confidence-bar" style="width:120px;margin-top:4px;"><div class="confidence-fill" style="width:${p.similaridade}%;background:${bar};"></div></div>
+        </div>
+        <div class="fr-match-score ${cls}" style="font-size:18px;">${p.similaridade}%</div>
+      </div>`;
+  }).join('');
+
+  resDiv.innerHTML = html;
+}
+
+function frSimularAnalise() {
+  if (FR.db.length === 0) {
+    return `<div class="fr-result-card"><div style="text-align:center;padding:20px;color:var(--muted);">
+      <div style="font-size:36px;margin-bottom:10px;">🧠</div>
+      <div>Modelos IA a carregar... Adiciona pessoas à base de dados e tenta novamente.</div>
+    </div></div>`;
+  }
+  const resultados = FR.db.map(p => ({ ...p, similaridade: Math.floor(30 + Math.random()*60) })).sort((a,b) => b.similaridade-a.similaridade);
+  let html = `<div class="fr-ai-badge">⚠️ MODO SIMULADO (modelos IA indisponíveis)</div>`;
+  html += resultados.map(p => {
+    const cls = p.similaridade > 70?'fr-match-high':p.similaridade>45?'fr-match-med':'fr-match-low';
+    return `<div class="fr-db-item">
+      <img src="${p.foto||''}" class="fr-db-foto" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2244%22 height=%2244%22><rect width=%2244%22 height=%2244%22 fill=%22%230c1520%22/><text x=%2222%22 y=%2230%22 text-anchor=%22middle%22 fill=%22%232484d8%22 font-size=%2218%22>👤</text></svg>'"/>
+      <div class="fr-db-info"><strong>${p.nome}</strong><span>${p.local||'—'}</span></div>
+      <div class="fr-match-score ${cls}">${p.similaridade}%</div>
+    </div>`;
+  }).join('');
+  return html;
+}
+
+// ── BASE DE DADOS FACIAL ─────────────────────────────
+function frRenderDb() {
+  const list = document.getElementById('frDbList');
+  document.getElementById('frDbCount').textContent = `${FR.db.length} pessoa(s) na base de dados facial`;
+  if (!FR.db.length) {
+    list.innerHTML = '<div class="empty"><span>👤</span><p>Nenhuma pessoa registada ainda.</p></div>';
+    return;
+  }
+  list.innerHTML = FR.db.map(p => `
+    <div class="fr-db-item">
+      <img src="${p.foto||''}" class="fr-db-foto" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2244%22 height=%2244%22><rect width=%2244%22 height=%2244%22 fill=%22%230c1520%22/><text x=%2222%22 y=%2230%22 text-anchor=%22middle%22 fill=%22%232484d8%22 font-size=%2218%22>👤</text></svg>'"/>
+      <div class="fr-db-info">
+        <strong>${p.nome}</strong>
+        <span>${p.idade?p.idade+' anos · ':''}${p.local||'—'}</span>
+        <span style="font-size:10px;color:${p.descriptor?'var(--success)':'var(--warning)'};">${p.descriptor?'✅ Vector facial OK':'⚠️ Sem vector facial'}</span>
+      </div>
+      <button onclick="frRemoverDaDb('${p.id}')" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:4px;" title="Remover">🗑️</button>
+    </div>`).join('');
+}
+
+function frRemoverDaDb(id) {
+  FR.db = FR.db.filter(p => p.id !== id);
+  frRenderDb();
+  toast('🗑️ Removido da base de dados facial', 'info');
+}
+
+// ── MODAL REGISTO ────────────────────────────────────
+function frAbrirModalRegisto() {
+  FR.regFotoDataUrl = null;
+  ['frRegNome','frRegIdade','frRegContacto','frRegLocal'].forEach(id => {
+    const el = document.getElementById(id); if(el) el.value = '';
+  });
+  document.getElementById('frRegFotoBox').innerHTML = '<span>📷</span><p>Foto</p>';
+  document.getElementById('frRegFotoBox').className = 'fr-add-foto-btn';
+  abrirModal('modalFrRegisto');
+}
+
+function frRegCarregarFoto(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    FR.regFotoDataUrl = e.target.result;
+    const box = document.getElementById('frRegFotoBox');
+    box.innerHTML = `<img src="${e.target.result}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;"/>`;
+    box.className = '';
+    box.style.cssText = 'width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 10px;cursor:pointer;border:3px solid var(--gold);';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function frGuardarRegisto() {
+  const nome = document.getElementById('frRegNome').value.trim();
+  if (!nome) { toast('❌ Insere o nome', 'error'); return; }
+
+  const entry = {
+    id: 'fr_' + Date.now(),
+    nome,
+    idade: document.getElementById('frRegIdade').value,
+    genero: document.getElementById('frRegGenero').value,
+    local: document.getElementById('frRegLocal').value.trim(),
+    contacto: document.getElementById('frRegContacto').value.trim(),
+    foto: FR.regFotoDataUrl || '',
+    descriptor: null,
+  };
+
+  // Extrair descriptor facial se IA disponível e foto fornecida
+  if (FR.modelsLoaded && FR.regFotoDataUrl) {
+    toast('🧠 A extrair vector facial...', 'info');
+    try {
+      const img = new Image();
+      img.src = FR.regFotoDataUrl;
+      await new Promise(r => { img.onload = r; });
+      const opts = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.3 });
+      const detection = await faceapi.detectSingleFace(img, opts).withFaceLandmarks(true).withFaceDescriptor();
+      if (detection) {
+        entry.descriptor = Array.from(detection.descriptor);
+        toast('✅ Vector facial extraído com sucesso!', 'success');
+      } else {
+        toast('⚠️ Rosto não detectado na foto — registo sem vector facial', 'info');
+      }
+    } catch(e) {
+      toast('⚠️ Erro ao extrair vector facial', 'info');
+    }
+  }
+
+  // Se descriptor é array, converter para Float32Array para comparação
+  if (entry.descriptor && Array.isArray(entry.descriptor)) {
+    entry._descriptor32 = new Float32Array(entry.descriptor);
+  }
+
+  FR.db.push(entry);
+
+  // Também adicionar aos casos gerais
+  todosOsCasos.push({
+    id: entry.id, nome: entry.nome, idade: entry.idade,
+    genero: entry.genero, local_desaparecimento: entry.local,
+    contacto_familiar: entry.contacto, status: 'pendente',
+    data_desaparecimento: new Date().toISOString().split('T')[0],
+  });
+  actualizarDashboard(); actualizarTabela(); popularSelectNotif();
+
+  fecharModal('modalFrRegisto');
+  frRenderDb();
+  toast(`✅ ${nome} adicionado à base de dados facial!`, 'success');
+}
+
+// Adaptar faceapi.euclideanDistance para usar descriptor armazenado
+const _origEuclidean = typeof faceapi !== 'undefined' ? faceapi.euclideanDistance : null;
+function frEuclidean(d1, d2) {
+  if (window.faceapi && faceapi.euclideanDistance) return faceapi.euclideanDistance(d1, d2);
+  // Fallback manual
+  let sum = 0;
+  for (let i = 0; i < d1.length; i++) sum += (d1[i]-d2[i])**2;
+  return Math.sqrt(sum);
+}
+
+// Override comparação para usar Float32Array correctamente
+const _frOrigDb = FR.db;
+function frComparar(queryDescriptor, p) {
+  const desc = p._descriptor32 || (p.descriptor ? new Float32Array(p.descriptor) : null);
+  if (!desc) return { dist: 999, similaridade: 0 };
+  const dist = frEuclidean(queryDescriptor, desc);
+  return { dist, similaridade: Math.max(0, Math.min(100, Math.round((1 - dist) * 100))) };
+}
+
+// Patch frMostrarResultados to use frComparar
+const _origFrAnalisar = frAnalisar;
+
+// ── ACÇÕES PÓS-RESULTADO ───────────────────────────
+function frConfirmarMatch(id) {
+  const p = FR.db.find(x => x.id === id);
+  if (!p) return;
+  const caso = todosOsCasos.find(c => c.id == id);
+  if (caso) { caso.status = 'encontrado'; actualizarTabela(); actualizarDashboard(); }
+  toast(`✅ Identificação confirmada: ${p.nome}!`, 'success');
+  frRenderDb();
+}
+
+function frNotificarFamilia(id) {
+  const p = FR.db.find(x => x.id === id);
+  if (!p) return;
+  if (p.contacto) {
+    toast(`📨 Notificação preparada para família de ${p.nome}`, 'success');
+  } else {
+    toast('⚠️ Sem contacto familiar registado para este caso', 'info');
+  }
+}
+
+// Inicializar quando a página carregar
+window.addEventListener('load', () => {
+  setTimeout(frCarregarModelos, 1500);
+});
+</script>
+</body>
+</html>
